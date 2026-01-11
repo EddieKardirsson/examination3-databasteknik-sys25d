@@ -1,0 +1,44 @@
+[
+  {
+    "channel_id": 1,
+    "user_id": 1,
+    "sent_at": { "$date": "2026-01-02T10:00:00Z" },
+    "text": "Hej allihop! Välkomna till general."
+  },
+  {
+    "channel_id": 1,
+    "user_id": 2,
+    "sent_at": { "$date": "2026-01-02T10:01:00Z" },
+    "text": "Tjena! Kul att vara här."
+  },
+  {
+    "channel_id": 2,
+    "user_id": 4,
+    "sent_at": { "$date": "2026-01-02T11:00:00Z" },
+    "text": "Random tanke: kaffe är en databas för energi."
+  },
+  {
+    "channel_id": 4,
+    "user_id": 1,
+    "sent_at": { "$date": "2026-01-02T12:00:00Z" },
+    "text": "DM test: kan du se detta, Bob?"
+  },
+  {
+    "channel_id": 4,
+    "user_id": 2,
+    "sent_at": { "$date": "2026-01-02T12:01:00Z" },
+    "text": "Japp! Ser det.  (fast vi säger det utan emojis i README kanske)"
+  },
+  {
+    "channel_id": 6,
+    "user_id": 26,
+    "sent_at": { "$date": "2026-01-03T13:06:00Z" },
+    "text": "Stay humble, eh?"
+  },
+  {
+    "channel_id": 6,
+    "user_id": 25,
+    "sent_at": { "$date": "2026-01-03T13:06:10Z" },
+    "text": "Shut up dad!"
+  }
+]

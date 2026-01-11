@@ -1,0 +1,42 @@
+[
+  {
+    "channel_id": 1,
+    "actor_user_id": 3,
+    "type": "DELETE_MESSAGE",
+    "created_at": { "$date": "2026-01-02T10:05:00Z" },
+    "reason": "Spam-länk i general",
+    "details": { "note": "Message deleted in MongoDB only (example)." }
+  },
+  {
+    "channel_id": 1,
+    "actor_user_id": 2,
+    "type": "WARN_USER",
+    "target_user_id": 6,
+    "created_at": { "$date": "2026-01-02T10:10:00Z" },
+    "reason": "Håll tonen vänlig"
+  },
+  {
+    "channel_id": 3,
+    "actor_user_id": 5,
+    "type": "ADD_MEMBER",
+    "target_user_id": 10,
+    "created_at": { "$date": "2026-01-02T09:00:00Z" },
+    "reason": "Added new staff member"
+  },
+  {
+    "channel_id": 2,
+    "actor_user_id": 2,
+    "type": "PIN_MESSAGE",
+    "created_at": { "$date": "2026-01-02T11:05:00Z" },
+    "reason": "Pinned useful info",
+    "details": { "topic": "project-links" }
+  },
+  {
+    "channel_id": 4,
+    "actor_user_id": 1,
+    "type": "REPORT_MESSAGE",
+    "created_at": { "$date": "2026-01-02T12:10:00Z" },
+    "reason": "Testing report flow",
+    "details": { "severity": "low" }
+  }
+]
