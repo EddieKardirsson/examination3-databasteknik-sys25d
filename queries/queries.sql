@@ -26,6 +26,7 @@ SELECT c.title as channel, au.username, r.role_name FROM channel_member_role cmr
     JOIN app_user au USING (user_id)
     JOIN role r USING (role_id);
 
+--- Check all views to make sure they work
 SELECT * FROM vw_channel_member_counts ORDER BY channel_id;
 SELECT * FROM vw_users_per_role_per_channel;
 SELECT * FROM vw_role_permission_totals;

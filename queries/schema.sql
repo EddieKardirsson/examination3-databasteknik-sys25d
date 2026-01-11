@@ -116,35 +116,7 @@ CREATE INDEX idx_channel_created_by ON channel(created_by_user_id);
 CREATE INDEX idx_channel_member_role ON channel_member_role(role_id);
 CREATE INDEX idx_dm_thread_users ON dm_thread(user_a_id, user_b_id);
 
---- Views
-CREATE VIEW vw_channel_member_counts AS
-SELECT c.channel_id,
-       c.slug,
-       c.title,
-       c.channel_type,
-       c.is_private,
-       COUNT(cm.user_id) AS member_count
-    FROM channel AS c
-    LEFT JOIN channel_member AS cm USING(channel_id)
-    GROUP BY c.channel_id, c.slug, c.title, c.channel_type, c.is_private;
 
-CREATE VIEW vw_users_per_role_per_channel AS
-SELECT c.channel_id,
-       c.slug,
-       r.role_name,
-       COUNT(DISTINCT cmr.user_id) AS users_with_role
-    FROM channel AS c
-    JOIN channel_member_role AS cmr USING(channel_id)
-    JOIN role AS r USING(role_id)
-    GROUP BY c.channel_id, c.slug, r.role_name;
-
-CREATE VIEW vw_role_permission_totals AS
-SELECT r.role_id,
-       r.role_name,
-       COUNT(rp.permission_id) AS permission_count
-    FROM role AS r
-    LEFT JOIN role_permission AS rp USING(role_id)
-    GROUP BY r.role_id, r.role_name;
 
 
 COMMIT;
