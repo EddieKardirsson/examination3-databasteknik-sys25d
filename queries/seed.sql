@@ -1,3 +1,6 @@
+
+--- Run this file to seed the database with some initial data.
+
 --- app_user | params: username (unique), display_name | hidden params: user_id, created_at
 INSERT INTO app_user (username, display_name) VALUES
     ('alice', 'Alice Wonderland'),

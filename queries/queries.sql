@@ -1,4 +1,6 @@
 
+--- Now run the queries to test the database out:
+
 --- Check all tables to make sure they are populated
 
 SELECT * FROM app_user;

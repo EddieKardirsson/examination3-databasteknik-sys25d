@@ -1,5 +1,7 @@
+--- Run this line first to create the database, if it doesn't exist yet:'
 CREATE DATABASE retro_chat;
 
+--- then run the rest of the script to create the schema:
 BEGIN;
 
 DROP VIEW IF EXISTS vw_role_permission_totals CASCADE;
@@ -110,13 +112,10 @@ CREATE TABLE channel_member_role (
         REFERENCES channel_member(channel_id, user_id) ON DELETE CASCADE
 );
 
---- Indexes:
+--- Indices:
 CREATE INDEX idx_channel_member_user ON channel_member(user_id);
 CREATE INDEX idx_channel_created_by ON channel(created_by_user_id);
 CREATE INDEX idx_channel_member_role ON channel_member_role(role_id);
 CREATE INDEX idx_dm_thread_users ON dm_thread(user_a_id, user_b_id);
-
-
-
 
 COMMIT;
