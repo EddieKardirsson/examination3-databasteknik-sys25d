@@ -63,7 +63,7 @@ CREATE TABLE channel_member (
 
 --- DM Threads support. A DM Thread ensures a DM-channel has only two members. It is represented by a channel ID and pointing to two user IDs.
 CREATE TABLE dm_thread (
-    channel_id SERIAL PRIMARY KEY,
+    channel_id INTEGER PRIMARY KEY REFERENCES channel(channel_id) ON DELETE CASCADE,
     user_a_id INTEGER NOT NULL REFERENCES app_user(user_id) ON DELETE CASCADE,
     user_b_id INTEGER NOT NULL REFERENCES app_user(user_id) ON DELETE CASCADE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -113,9 +113,10 @@ CREATE TABLE channel_member_role (
 );
 
 --- Indices:
-CREATE INDEX idx_channel_member_user ON channel_member(user_id);
+CREATE INDEX idx_channel_member ON channel_member(user_id);
 CREATE INDEX idx_channel_created_by ON channel(created_by_user_id);
 CREATE INDEX idx_channel_member_role ON channel_member_role(role_id);
 CREATE INDEX idx_dm_thread_users ON dm_thread(user_a_id, user_b_id);
+CREATE INDEX idx_role_permissions ON role_permission(permission_id);
 
 COMMIT;
