@@ -53,7 +53,6 @@ SELECT c.slug,
     WHERE c.slug = 'general'
     ORDER BY cm.joined_at, au.display_name;
 
---- Medlemmar per kanal, sorterat efter antal medlemmar
 --- (AGGREGATE + JOIN) Members per channel, sorted by member count
 SELECT c.title AS channel_title, COUNT(cm.user_id) AS member_count
     FROM channel c
@@ -61,7 +60,6 @@ SELECT c.title AS channel_title, COUNT(cm.user_id) AS member_count
     GROUP BY c.title
     ORDER BY member_count DESC;
 
---- Lista roller för varje medlem i kanalen 'random', sorterat efter roll med högst behörighet
 --- (JOIN) List roles for each member in channel 'random', sorted by highest privilege role
 SELECT cm.user_id, c.slug, au.username, r.role_name
     FROM channel c
